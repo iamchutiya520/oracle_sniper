@@ -1,3 +1,31 @@
+
+- name: Diagnostic - Check OCI Credentials
+  run: |
+    echo "--- Checking OCI Credentials ---"
+    echo "User OCID: ${{ secrets.OCI_USER_OCID }}"
+    echo "Tenancy OCID: ${{ secrets.OCI_TENANCY_OCID }}"
+    echo "Fingerprint: ${{ secrets.OCI_FINGERPRINT }}"
+    echo "Current UTC time: $(date -u)"
+    echo "--- Key file check ---"
+    # This assumes your script decodes the key to a file. Adjust the path if needed.
+    ls -l /tmp/oci_key.pem || true
+    head -n 1 /tmp/oci_key.pem || true
+    # Check if the key is the public one
+    grep -q "PUBLIC" /tmp/oci_key.pem && echo "ERROR: Key is PUBLIC, not private" || echo "Key appears to be private (no 'PUBLIC' header found)"
+  env:
+    OCI_PRIVATE_KEY: ${{ secrets.OCI_PRIVATE_KEY }}
+
+
+
+
+
+
+
+
+
+
+
+
 name: OCI A1 Sniper
 
 # Safe for public repos:
