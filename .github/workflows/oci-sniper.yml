@@ -1,5 +1,4 @@
-
-- name: Diagnostic - Check OCI Credentials
+ name: Diagnostic - Check OCI Credentials
   run: |
     echo "--- Checking OCI Credentials ---"
     echo "User OCID: ${{ secrets.OCI_USER_OCID }}"
